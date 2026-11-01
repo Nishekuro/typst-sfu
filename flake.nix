@@ -14,28 +14,33 @@
       fileset = pkgs.lib.fileset.unions [
         ./lib.typ
         ./examples
+        ./titlepage.typ
+        ./README.md
       ];
     };
+
+    asm = pkgs.runCommand "typst-sfu" {} ''
+      mkdir -p $out/examples
+      cp ${src}/lib.typ       $out/lib.typ
+      cp ${src}/titlepage.typ $out/titlepage.typ
+      cp ${src}/README.md     $out/README.md
+      cp -r ${src}/examples/. $out/examples/
+    '';
   in {
-    devShells.${system}.default = pkgs.mkShell {
-      packages = with pkgs; [
-        typst
-        tre-command
-        poppler-utils
-      ];
+    packages.${system} = {
+      default = asm;
+      zip =
+        pkgs.runCommand "typst-sfu.zip" {
+          nativeBuildInputs = with pkgs; [zip];
+        } ''
+          cp -r ${asm} typst-sfu
+          zip -ryX9 -q $out typst-sfu
+        '';
+      tarXz = {};
     };
 
-    packages.${system}.default =
-      pkgs.runCommand "typst-sfu.zip" {
-        inherit src;
-        nativeBuildInputs = [pkgs.zip];
-      } ''
-        mkdir typst-sfu
-
-        cp $src/lib.typ typst-sfu/
-        cp -r $src/examples typst-sfu/examples
-
-        zip -rX9 $out typst-sfu
-      '';
+    devShells.${system}.default =
+      pkgs.mkShell {
+      };
   };
 }

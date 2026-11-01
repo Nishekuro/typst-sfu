@@ -13,9 +13,10 @@
     supplement: [стр. ],
     numbering: "1",
     margin: (
-      top: 2cm,
-      bottom: 2cm,
-      left: 3cm,
+      // далее читы на вместимость :)
+      top: 1.5cm,
+      bottom: 1.5cm,
+      left: 2.5cm,
       right: 1cm,
     ),
   )
@@ -49,12 +50,13 @@
   show heading: line_width.with(left_inset: 1.25cm)
 
   // TODO: независимые размеры номера и тела
-  show math.equation: set text(size: 12pt)
+  show math.equation: set text(font: "STIX Two Math")
   show math.equation.where(block: true): line_width.with(left_inset: 1.25cm)
   show math.equation.where(block: true): it => align(it, left)
   set math.equation(numbering: "(1)", supplement: none)
 
-  show figure.where(kind: table): line_width
+  show figure: line_width
+
   show figure.where(kind: table): it => {
     set figure.caption(position: top)
     show figure.caption: set align(left)
@@ -64,9 +66,7 @@
   // TODO: #show table.header: strong
   set table.cell(align: horizon)
   // TODO: исправить колонки максимальной длинны
-
-  show figure.where(kind: raw): line_width
-  show figure.where(kind: image): line_width.with(left_inset: 1.25cm)
+  show table: set text(size: 12pt)
 
   set figure.caption(separator: [~--~])
 
@@ -85,21 +85,19 @@
 
   show enum: set block(inset: (left: 1.25cm))
 
+  show raw: set text(font: "JetBrainsMonoNL NFP")
+
+  show figure.where(kind: raw): set block(breakable: true)
   show raw.where(block: true): set text(size: 10pt)
-
-  show figure.where(kind: raw): set block(breakable: true, inset: (right: 1em))
-
-  show raw.where(block: true): block.with(
-    fill: luma(245),
-    inset: 10pt,
-    radius: 4pt,
+  show figure.where(kind: raw): set align(left)
+  show figure.where(kind: raw): set figure.caption(position: top)
+  show raw.where(block: true): set block(
+    stroke: (left: 2pt + luma(180)),
+    inset: (left: 1.5em, top: 0.5em, bottom: 0.5em),
+    outset: (left: -0.5em),
   )
 
-  show raw.where(block: false): box.with(
-    fill: luma(245),
-    inset: 2pt,
-    radius: 2pt,
-  )
+  // set block(stroke: 0.5pt)
 
   show figure.where(kind: image): set figure(supplement: [Рисунок])
 

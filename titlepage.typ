@@ -10,10 +10,20 @@
   footer: "Нижний колонтитул",
 ) = [
   // Настройки документа
-  #set text(font: "Liberation Serif", size: 14pt, lang: "ru")
+  #set text(
+    font: "Liberation Serif",
+    size: 14pt,
+    lang: "ru",
+    region: "ru",
+  )
   #set page(
     footer: [#footer],
-    margin: (top: 2cm, bottom: 2cm, left: 3cm, right: 1cm),
+    margin: (
+      top: 1.5cm,
+      bottom: 1.5cm,
+      left: 2.5cm,
+      right: 1cm,
+    ),
   )
   #set par(leading: 0.5em, spacing: 0.5em)
   #set align(center)
@@ -57,4 +67,5 @@
   )
   // #pagebreak()
   // TODO: `document`
+  // TODO: доваить готовые варианты `with`
 ]
