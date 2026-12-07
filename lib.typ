@@ -50,7 +50,7 @@
   show heading: line_width.with(left_inset: 1.25cm)
 
   // TODO: независимые размеры номера и тела
-  show math.equation: set text(font: "STIX Two Math")
+  show math.equation: set text(font: "STIX Two Math", size: 12pt)
   show math.equation.where(block: true): line_width.with(left_inset: 1.25cm)
   show math.equation.where(block: true): it => align(it, left)
   set math.equation(numbering: "(1)", supplement: none)
@@ -74,15 +74,14 @@
   show regex("\\s-(\\s|$)"): [~--~]
   // TODO: короткое тире для диапозонов чисел; мб решить через regex формул
 
-  show list: it => pad(
-    terms(
-      ..it.children.map(item => terms.item([], item.body)),
-      separator: [-#h(3pt)],
-      hanging-indent: -1.25cm,
-    ),
-    left: 1.25cm,
+  show list: it => terms(
+    ..it.children.map(item => terms.item([], item.body)),
+    separator: [-#h(3pt)],
+    hanging-indent: -1.25cm,
   )
 
+  set terms(separator: [~--~], hanging-indent: -1.25cm)
+  show terms: it => pad(it, left: 1.25cm)
   show enum: set block(inset: (left: 1.25cm))
 
   show raw: set text(font: "JetBrainsMonoNL NFP")
