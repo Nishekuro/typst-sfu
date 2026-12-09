@@ -44,6 +44,7 @@
   show heading.where(level: 1): it => {
     counter(heading).step()
     it
+    // Номер следующих уровней заголовков сбрасывается; исправление не требуется
   }
   show heading: set text(size: 14pt)
   set heading(supplement: none, hanging-indent: -1.25cm)
@@ -65,14 +66,13 @@
   set table(stroke: 0.5pt)
   // TODO: #show table.header: strong
   set table.cell(align: horizon)
-  // TODO: исправить колонки максимальной длинны
+  // TODO: исправить колонки максимальной длины
   show table: set text(size: 12pt)
 
   set figure.caption(separator: [~--~])
 
-  // show regex("^-(\\s|$)"): [---~]
   show regex("\\s-(\\s|$)"): [~--~]
-  // TODO: короткое тире для диапозонов чисел; мб решить через regex формул
+  // TODO: короткое тире для диапозонов; решить через regex формул
 
   show list: it => terms(
     ..it.children.map(item => terms.item([], item.body)),
@@ -96,29 +96,7 @@
     outset: (left: -0.5em),
   )
 
-  // set block(stroke: 0.5pt)
-
   show figure.where(kind: image): set figure(supplement: [Рисунок])
-
-  // set list(marker: [-], indent: 1.25cm, body-indent: 0.3em)
-  // set enum(numbering: "a.1)", indent: 1.25cm)
-
-  // show math.equation.where(block: true): it => pad(align(it, left), left: 1.25cm)
-
-  // set table(align: horizon)
-  // show table: set par(justify: false)
-
-  // set figure(numbering: "1")
-  // // show figure: it => pad(it, top: 1em, bottom: 1em)
-
-  // show figure.where(kind: table): it => {
-  //   // set figure.caption(position: top) it
-  // }
-  // show figure.caption.where(kind: table): set align(left)
-  // show figure.where(kind: table): set block(breakable: true)
-
-  // set list(marker: [-])
-  // show list: it => pad(it, left: 1.25cm)
 
   body
 }

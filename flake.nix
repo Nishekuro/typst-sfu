@@ -13,9 +13,10 @@
       root = ./.;
       fileset = pkgs.lib.fileset.unions [
         ./lib.typ
-        ./examples
         ./titlepage.typ
         ./README.md
+        ./SKILL.md
+        ./examples
       ];
     };
 
@@ -24,6 +25,7 @@
       cp ${src}/lib.typ       $out/lib.typ
       cp ${src}/titlepage.typ $out/titlepage.typ
       cp ${src}/README.md     $out/README.md
+      cp ${src}/SKILL.md      $out/SKILL.md
       cp -r ${src}/examples/. $out/examples/
     '';
   in {
