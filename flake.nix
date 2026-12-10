@@ -17,16 +17,18 @@
         ./README.md
         ./SKILL.md
         ./LICENSE
+        ./assets
       ];
     };
 
     asm = pkgs.runCommand "typst-sfu" {} ''
-       mkdir -p $out
+      mkdir -p $out/
       cp ${src}/lib.typ       $out/lib.typ
       cp ${src}/titlepage.typ $out/titlepage.typ
       cp ${src}/README.md     $out/README.md
       cp ${src}/SKILL.md      $out/SKILL.md
       cp ${src}/LICENSE       $out/LICENSE
+      cp -r ${src}/assets     $out/assets
     '';
   in {
     packages.${system} = {

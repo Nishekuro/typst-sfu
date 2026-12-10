@@ -1,5 +1,10 @@
 # Typst SFU
 
+<p align="center">
+  <img src="assets/titlepage.png" width="45%" alt="Титульный лист">
+  <img src="assets/content.png" width="45%" alt="Пример контента">
+</p>
+
 Шаблон для оформления документов Сибирского Федерального Университета на Typst.
 
 Соответствует [СТУ 7.5-07-2021](https://sfu.ru/ru/about/documents/370f0624-9d43-438f-9b5d-d93187e6d2b0) «Общие требования к построению, изложению и оформлению документов учебной деятельности».
@@ -156,4 +161,4 @@ table.head(
 ## Обратная связь
 
 Ошибки и предложения - в [Issues](https://github.com/Nishekuro/typst-sfu/issues).
-Почта: denj.n3.0@gmail.com 
+Почта: denj.n3.0@gmail.com
