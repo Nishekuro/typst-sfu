@@ -99,13 +99,24 @@
 Новичкам в Typst - [синтаксис](https://typst.app/docs/reference/syntax/).
 Переходящим с LaTeX - [Typst for LaTeX users](https://typst.app/docs/guides/for-latex-users/).
 
-## Требования
+## Шрифты
 
-В шаблоне используются следующие шрифты:
-- Liberation Serif - основной текст
-- STIX Two Math - математические формулы
-- JetBrainsMonoNL NFP - код
-Установите шрифты в систему или используйте [typst.app](https://typst.app), где они доступны по умолчанию.
+Шрифты заданы списком приоритетов: Typst берёт первый доступный, а недостающие
+глифы добирает из следующих. Обязательной установки нет - документ соберётся
+и без них, но начертание будет отличаться от эталонного.
+
+| Назначение | Порядок выбора |
+| --- | --- |
+| Основной текст | Liberation Serif -> Times New Roman -> Libertinus Serif |
+| Формулы | STIX Two Math -> TeX Gyre Termes Math -> New Computer Modern Math |
+| Листинги | JetBrains Mono NL -> JetBrainsMonoNL Nerd Font Mono -> DejaVu Sans Mono |
+
+Первый в списке - эталон шаблона: Liberation Serif метрически совместим
+с Times New Roman, которого требует стандарт, STIX Two Math даёт формулы
+в той же гарнитуре. Последний - дефолт Typst, вшитый в CLI, поэтому сборка
+не падает даже на пустой системе.
+
+Проверить, какие шрифты видит движок: `typst fonts`, в web app - кнопка «Ag».
 
 ## Ограничения и ручная работа
 
