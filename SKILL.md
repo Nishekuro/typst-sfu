@@ -35,10 +35,10 @@ description: Написание и редактирование документ
 
 ## Кавычки
 
-- Ёлочки получаются сами: при `lang: "ru"` обычные `"` дают «ёлочки», `'` — „лапки“. Вложенность Typst определяет сам: `"внешние 'внутренние'"` -> «внешние „внутренние“».
-- Не набирать `«»` и `„“` вручную и не экранировать `\"` — экранирование отключает умные кавычки.
-- `quote` — это цитата с атрибуцией, а не кавычки: `#quote(attribution: [Автор])[текст]`,
-  блочная — `#set quote(block: true)`. Кавычки вокруг неё берёт из `smartquote`.
+- Ёлочки получаются сами: при `lang: "ru"` обычные `"` дают «ёлочки», `'` - „лапки“. Вложенность Typst определяет сам: `"внешние 'внутренние'"` -> «внешние „внутренние“».
+- Не набирать `«»` и `„“` вручную и не экранировать `\"` - экранирование отключает умные кавычки.
+- `quote` - это цитата с атрибуцией, а не кавычки: `#quote(attribution: [Автор])[текст]`,
+  блочная - `#set quote(block: true)`. Кавычки вокруг неё берёт из `smartquote`.
 
 ## Формулы
 
@@ -53,9 +53,9 @@ description: Написание и редактирование документ
   ```typst
   В данной формуле $y$ -- выход звена.
   ```
-- Один и тот же идентификатор работает и как знак, и как акцент: `dot` — знак умножения ⋅,
-  `dot(x)` — точка над буквой; `arrow` — стрелка →, `arrow(x)` — вектор над буквой.
-- Норма и модуль — `norm(x)` и `abs(x)`, а не палки с клавиатуры.
+- Один и тот же идентификатор работает и как знак, и как акцент: `dot` - знак умножения ⋅,
+  `dot(x)` - точка над буквой; `arrow` - стрелка →, `arrow(x)` - вектор над буквой.
+- Норма и модуль - `norm(x)` и `abs(x)`, а не палки с клавиатуры.
 
 ### Обозначения
 - Зарезервированные имена (`sum`, `max`, `sin`) - как есть.
@@ -83,10 +83,10 @@ description: Написание и редактирование документ
 - Клавиатурные `*`, `x`, `·` для умножения не использовать - только `dot` и `times`.
 
 ### Приращения, производные и штрих
-- Гладкая производная — прямой дифференциал `dif` (прямая d): `$(dif y)/(dif t)$`. 
-- Конечное, численное приращение — прописная `Delta` (Δ): `$Delta y_k = y_k - y_(k-1)$`.
-- Штрихи (нотация Лагранжа) — апострофы: `$y'$`, `$y''$`, `$y'''$`. Явное число — `primes(5)`.
-- Точки (нотация Ньютона, флюксии) — акцент `dot`: `$dot(x)$`, `$dot.double(x)$`.
+- Гладкая производная - прямой дифференциал `dif` (прямая d): `$(dif y)/(dif t)$`. 
+- Конечное, численное приращение - прописная `Delta` (Δ): `$Delta y_k = y_k - y_(k-1)$`.
+- Штрихи (нотация Лагранжа) - апострофы: `$y'$`, `$y''$`, `$y'''$`. Явное число - `primes(5)`.
+- Точки (нотация Ньютона, флюксии) - акцент `dot`: `$dot(x)$`, `$dot.double(x)$`.
 
 
 ## Выделение
@@ -219,13 +219,13 @@ $ <eq:transfer>
 При очевидном контексте допустимо использовать `<eq:F>`, `<hd:3>`
 
 ## Документация
-- [Syntax](https://typst.app/docs/reference/syntax/) — режимы, разметка, экранирование, идентификаторы.
-- [Foundations](https://typst.app/docs/reference/foundations/) — типы, `content`, `label`, `regex`, `selector`, `calc`.
-- [Model](https://typst.app/docs/reference/model/) — `heading`, `par`, `figure`, `table`, `list`, `enum`, `terms`, `quote`, `strong`, `emph`, `ref`, `outline`.
-- [Text](https://typst.app/docs/reference/text/) — `text`, `raw`, `smartquote`, подчёркивания и прочее оформление текста.
-- [Math](https://typst.app/docs/reference/math/) — `equation`, `primes`, `cases`, `mat`, `vec`, `accent`, `lr`.
-- [Symbols](https://typst.app/docs/reference/symbols/) — таблицы символов и эмодзи.
-- [Layout](https://typst.app/docs/reference/layout/) — `page`, `block`, `box`, `grid`, `align`, `measure`, `h`, `v`, `pad`, `stack`.
-- [Visualize](https://typst.app/docs/reference/visualize/) — `image`, `rect`, `line`, `curve`, `color`, `stroke`.
+- [Syntax](https://typst.app/docs/reference/syntax/) - режимы, разметка, экранирование, идентификаторы.
+- [Foundations](https://typst.app/docs/reference/foundations/) - типы, `content`, `label`, `regex`, `selector`, `calc`.
+- [Model](https://typst.app/docs/reference/model/) - `heading`, `par`, `figure`, `table`, `list`, `enum`, `terms`, `quote`, `strong`, `emph`, `ref`, `outline`.
+- [Text](https://typst.app/docs/reference/text/) - `text`, `raw`, `smartquote`, подчёркивания и прочее оформление текста.
+- [Math](https://typst.app/docs/reference/math/) - `equation`, `primes`, `cases`, `mat`, `vec`, `accent`, `lr`.
+- [Symbols](https://typst.app/docs/reference/symbols/) - таблицы символов и эмодзи.
+- [Layout](https://typst.app/docs/reference/layout/) - `page`, `block`, `box`, `grid`, `align`, `measure`, `h`, `v`, `pad`, `stack`.
+- [Visualize](https://typst.app/docs/reference/visualize/) - `image`, `rect`, `line`, `curve`, `color`, `stroke`.
 
-Ссылки обязательны для чтения - не открывай их при старте и не обходи подряд, переходи только к тому разделу, который правишь, и только если не уверен в синтаксисе или поведении API. Сомневаешься — читай документацию или исходники, а не угадывай.
+Ссылки обязательны для чтения - не открывай их при старте и не обходи подряд, переходи только к тому разделу, который правишь, и только если не уверен в синтаксисе или поведении API. Сомневаешься - читай документацию или исходники, а не угадывай.
