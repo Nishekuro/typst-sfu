@@ -92,8 +92,8 @@
 Ничего устанавливать не нужно: исходник и результат рендера видны рядом.
 Чтобы править документ, скачайте архив из Releases и создайте свой проект.
 
-Новичкам в Typst — [синтаксис](https://typst.app/docs/reference/syntax/).
-Переходящим с LaTeX — [Typst for LaTeX users](https://typst.app/docs/guides/for-latex-users/).
+Новичкам в Typst - [синтаксис](https://typst.app/docs/reference/syntax/).
+Переходящим с LaTeX - [Typst for LaTeX users](https://typst.app/docs/guides/for-latex-users/).
 
 ## Требования
 
@@ -144,7 +144,7 @@ table.head(
 ```
 
 Подмена действует на весь `strong` внутри списка, включая `*жирный*` в описаниях.
-Если в описании нужен именно жирный — `text(weight: "bold")[...]`: абсолютный вес
+Если в описании нужен именно жирный - `text(weight: "bold")[...]`: абсолютный вес
 не зависит ни от `strong`, ни от его дельты.
 
 ### Тире
@@ -156,5 +156,5 @@ table.head(
 
 ## Обратная связь
 
-Ошибки и предложения — в [Issues](https://github.com/Nishekuro/typst-sfu/issues).
+Ошибки и предложения - в [Issues](https://github.com/Nishekuro/typst-sfu/issues).
 Почта: denj.n3.0@gmail.com 
