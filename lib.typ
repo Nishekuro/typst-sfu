@@ -1,6 +1,5 @@
 #let template(body) = {
   set text(
-    font: "Liberation Serif",
     lang: "ru",
     region: "ru",
     size: 14pt,
@@ -8,16 +7,15 @@
     hyphenate: false,
   )
 
+  set text(font: ("Liberation Serif", "Times New Roman", "Libertinus Serif"))
+  
   set page(
     binding: left,
     supplement: [стр. ],
     numbering: "1",
     margin: (
       // далее читы на вместимость :)
-      top: 1.5cm,
-      bottom: 1.5cm,
-      left: 2.5cm,
-      right: 1cm,
+      top: 1.5cm, bottom: 1.5cm, left: 2.5cm,right: 1cm,
     ),
   )
 
@@ -52,7 +50,10 @@
   show heading: it => line_width(it, left_inset: if it.level == 1 { 0cm } else { 1.25cm })
 
   // TODO: независимые размеры номера и тела
-  show math.equation: set text(font: "STIX Two Math", size: 12pt)
+  show math.equation: set text(
+  font: ("STIX Two Math", "TeX Gyre Termes Math", "New Computer Modern Math"),
+  size: 12pt,
+  )
   show math.equation.where(block: true): line_width.with(left_inset: 1.25cm)
   show math.equation.where(block: true): it => align(it, left)
   set math.equation(numbering: "(1)", supplement: none)
@@ -90,7 +91,12 @@
 
   show enum: set block(inset: (left: 1.25cm))
 
-  show raw: set text(font: "JetBrainsMonoNL NFP")
+  show raw: set text(font: (
+    "JetBrains Mono NL", 
+    "JetBrainsMonoNL Nerd Font Mono", 
+    "DejaVu Sans Mono"
+  ))
+
 
   show figure.where(kind: raw): set block(breakable: true)
   show raw.where(block: true): set text(size: 10pt)
