@@ -48,7 +48,8 @@
   }
   show heading: set text(size: 14pt)
   set heading(supplement: none, hanging-indent: -1.25cm)
-  show heading: line_width.with(left_inset: 1.25cm)
+  show heading.where(level: 1): set heading(hanging-indent: 0pt)
+  show heading: it => line_width(it, left_inset: if it.level == 1 { 0cm } else { 1.25cm })
 
   // TODO: независимые размеры номера и тела
   show math.equation: set text(font: "STIX Two Math", size: 12pt)
@@ -82,6 +83,11 @@
 
   set terms(separator: [~--~], hanging-indent: -1.25cm)
   show terms: it => pad(it, left: 1.25cm)
+  show terms: it => {
+    show strong: it => emph(it.body)
+    it
+  }
+
   show enum: set block(inset: (left: 1.25cm))
 
   show raw: set text(font: "JetBrainsMonoNL NFP")
